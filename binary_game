@@ -1,0 +1,25 @@
+import numpy as np
+
+current_numbers = np.arange(1, 51)
+np.random.shuffle(current_numbers)
+
+
+while len(current_numbers) > 1:
+    # split into two halves
+    left_half, right_half = np.array_split(current_numbers, 2)
+    
+    # Step 3: show one half
+    print("Numbers:", left_half)
+    print("yes: 1 , no: 0")
+    
+    # Step 4: take response
+    response = int(input("Is your number in this set? "))
+    
+    # Step 5: filter based on answer
+    if response == 1:
+        current_numbers = left_half
+    else:
+        current_numbers = right_half
+
+
+print("Your number is:", current_numbers[0])
